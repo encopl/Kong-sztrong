@@ -25,18 +25,18 @@ function removeEscapedNewlineText() {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
     const remove = []
     while (walker.nextNode()) {
-      if (walker.currentNode.nodeValue.trim() === '\\\\n') remove.push(walker.currentNode)
+      if (walker.currentNode.nodeValue.trim() === String.fromCharCode(92, 110)) remove.push(walker.currentNode)
     }
     remove.forEach(node => node.parentNode?.removeChild(node))
   }
   clean(document.body)
   const observer = new MutationObserver(records => {
     for (const record of records) {
-      if (record.type === 'characterData' && record.target.nodeValue.trim() === '\\\\n') {
+      if (record.type === 'characterData' && record.target.nodeValue.trim() === String.fromCharCode(92, 110)) {
         record.target.parentNode?.removeChild(record.target)
       }
       record.addedNodes?.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() === '\\\\n') node.parentNode?.removeChild(node)
+        if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() === String.fromCharCode(92, 110)) node.parentNode?.removeChild(node)
         else if (node.nodeType === Node.ELEMENT_NODE) clean(node)
       })
     }
