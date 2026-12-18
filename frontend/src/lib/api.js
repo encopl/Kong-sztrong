@@ -39,6 +39,11 @@ export const remoteAuth = () => (remoteBase && remoteToken ? { base: remoteBase,
 
 export { appBase }
 
+// Optional separately hosted openGym API. Netlify can serve the static frontend while a
+// persistent Node API runs on a VPS/container; configure VITE_API_BASE_URL at build time.
+// Keep it empty for the standard same-origin self-hosted deployment.
+const configuredApiBase = String(import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\\/+$/, '')
+
 // How long one request may take before it counts as no answer at all. A black-holed connection
 // (captive portal, half-open socket, a phone between two networks) never settles on its own, and
 // the store runs one push and one pull at a time: a single hung request used to hold every later
@@ -69,9 +74,9 @@ export async function api(path, opts) {
   const headers = Object.assign({ 'Content-Type': 'application/json' }, init.headers, remoteHeaders())
   // A paired phone has an absolute base of its own; everyone else is relative to where the app
   // is served, so a subpath deployment reaches its own API instead of the proxy's root.
-  const url = remoteBase ? remoteBase + path : appBase().replace(/\/$/, '') + path
+  const url = remoteBase ? remoteBase + path : configuredApiBase ? configuredApiBase + path : appBase().replace(/\/$/, '') + path
   const ms = timeout != null ? timeout : (init.method || 'GET').toUpperCase() === 'GET' ? TIMEOUT_GET_MS : TIMEOUT_MS
-  return request(url, Object.assign({}, init, { headers }), ms)
+  return request(url, Object.assign({}, init, { headers, credentials: configuredApiBase && !remoteBase ? 'include' : init.credentials }), ms)
 }
 
 // One exchange, bounded by `ms`. No status on the timeout, like a fetch that failed outright: to
