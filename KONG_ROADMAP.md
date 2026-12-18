@@ -17,9 +17,9 @@ This roadmap tracks the planned transformation of the openGym fork. Check items 
 - [ ] Review the main screens on narrow iPhone layouts and desktop.
 
 ## Phase 2 — Workout XP and progression
-- [ ] Define a transparent XP formula for completed workouts, sets, milestones, and personal records.
-- [ ] Add profile-level XP and rank progression with persistence and migration safety.
-- [ ] Build a Kong evolution/rank display that fits existing profile and stats screens.
+- [x] Define transparent workout XP: 500 base + 25 per logged set, bonus capped at 40 sets.
+- [x] Derive XP and rank from workout history; no new synced profile field or migration.
+- [x] Add Home rank card with level, Kong badge, XP bar and next-rank target.
 - [ ] Add achievements and PR milestones without duplicating or corrupting workout history.
 - [ ] Cover XP/rank calculations with tests; handle edited/deleted workouts consistently.
 
