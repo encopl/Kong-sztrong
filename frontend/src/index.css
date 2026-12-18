@@ -148,7 +148,7 @@
    #84cc16, the next shade of the same lime, which still reads on white, and text takes #4a7a0e
    (4.6:1 on the page, 5.2:1 on a card). */
 :root[data-accent="brand"] { --acc:#e11d48; --acc-2:#be123c; --on-acc:#ffffff; --knob-ring:rgba(0,0,0,.28); --green:#e11d48; --on-green:#ffffff }
-:root[data-theme="light"][data-accent="brand"] { --acc:#84cc16; --acc-2:#65a30d; --green:#84cc16; --green-ink:#4a7a0e; --win-ink:#4a7a0e }
+:root[data-theme="light"][data-accent="brand"] { --acc:#be123c; --acc-2:#9f1239; --green:#e11d48; --green-ink:#9f1239; --win-ink:#9f1239 }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */
 :root[data-accent="lime"]  { --acc:var(--green);  --acc-2:#248a3d; --on-acc:#000 }
 :root[data-accent="sky"]   { --acc:var(--blue);   --acc-2:#0060df; --on-acc:#fff }
