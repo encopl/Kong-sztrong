@@ -42,7 +42,7 @@ export { appBase }
 // Optional separately hosted openGym API. Netlify can serve the static frontend while a
 // persistent Node API runs on a VPS/container; configure VITE_API_BASE_URL at build time.
 // Keep it empty for the standard same-origin self-hosted deployment.
-const configuredApiBase = String(import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\\/+$/, '')
+const configuredApiBase = String(import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '')
 
 // How long one request may take before it counts as no answer at all. A black-holed connection
 // (captive portal, half-open socket, a phone between two networks) never settles on its own, and
