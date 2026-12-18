@@ -147,8 +147,8 @@
    glyph on a green tile turns dark with it (--on-green, below). In the light theme the fill steps to
    #84cc16, the next shade of the same lime, which still reads on white, and text takes #4a7a0e
    (4.6:1 on the page, 5.2:1 on a card). */
-:root[data-accent="brand"] { --acc:#a3e635; --acc-2:#84cc16; --on-acc:#0c0e12; --knob-ring:rgba(0,0,0,.28); --green:#a3e635; --on-green:#0c0e12 }
-:root[data-theme="light"][data-accent="brand"] { --acc:#84cc16; --acc-2:#65a30d; --green:#84cc16; --green-ink:#4a7a0e; --win-ink:#4a7a0e }
+:root[data-accent="brand"] { --acc:#e11d48; --acc-2:#be123c; --on-acc:#ffffff; --knob-ring:rgba(0,0,0,.28); --green:#e11d48; --on-green:#ffffff }
+:root[data-theme="light"][data-accent="brand"] { --acc:#be123c; --acc-2:#9f1239; --green:#e11d48; --green-ink:#9f1239; --win-ink:#9f1239 }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */
 :root[data-accent="lime"]  { --acc:var(--green);  --acc-2:#248a3d; --on-acc:#000 }
 :root[data-accent="sky"]   { --acc:var(--blue);   --acc-2:#0060df; --on-acc:#fff }
@@ -4897,14 +4897,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gl-strip-name{font-size:var(--fs-subhead);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gl-strip-empty{margin:0;color:var(--label-2);font-size:var(--fs-footnote)}
 
-/* ---------------------------------------------------------- brand lockup -- */
-/* The openGym logo (components/BrandLogo.jsx, assets/logo): brand colours whatever the accent, the
-   type 700 with tight tracking, the mark 1.07em high with its middle 0.36em over the baseline. */
-.brand-lockup{display:inline-block;font-weight:700;letter-spacing:-.036em;line-height:1.1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
-.brand-lockup-mark{display:inline-block;height:1.07em;width:calc(1.07em * 352 / 174);vertical-align:-.175em;margin-inline-end:.2em;fill:#a3e635}
-.brand-lockup-open{color:#eef1f6}
-.brand-lockup-gym{color:#a3e635}
-:root[data-theme="light"] .brand-lockup-open{color:#12151b}
+/* KONG SZTRONG wordmark */
+.brand-lockup{display:inline-flex;align-items:center;gap:.12em;font-weight:900;letter-spacing:-.045em;line-height:1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+.brand-lockup-mark{display:inline-block;flex:none;margin-inline-end:.08em}
+.brand-lockup-kong{color:#eef1f6}
+.brand-lockup-sztrong{color:#e11d48}
+:root[data-theme="light"] .brand-lockup-kong{color:#12151b}
 
 /* Add set / Warm-up / Remove: 44px tall, the leading glyph on the card's content edge; wrapped siblings share the same edge */
 .wk-add{min-height:44px;margin-inline-start:-14px}
@@ -4973,3 +4971,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 
 /* The e1RM range stays on one line (QA 12-13: "(87–" / "92.6)" split at 390). */
 .e1-range { white-space: nowrap; }
+
+/* KONG rank card and XP progression */
+.kong-rank-card{border:1px solid color-mix(in srgb,#e11d48 30%,var(--sep));background:linear-gradient(135deg,var(--surface),color-mix(in srgb,#e11d48 7%,var(--surface)))}
+.kong-rank-medal{width:62px;height:62px;display:grid;place-items:center;flex:none;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rank-color) 20%,#111318),#111318 70%);border:1px solid color-mix(in srgb,var(--rank-color) 60%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--rank-color) 15%,transparent)}
+.kong-xp-track{height:8px;margin:12px 0 6px;background:var(--surface-3);border-radius:999px;overflow:hidden}.kong-xp-track>div{height:100%;border-radius:999px;transition:width 220ms ease}
