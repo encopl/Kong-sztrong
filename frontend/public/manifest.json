@@ -1,7 +1,7 @@
 {
-  "name": "openGym",
-  "short_name": "openGym",
-  "description": "Personal gym & body weight tracker",
+  "name": "KONG SZTRONG",
+  "short_name": "KONG SZTRONG",
+  "description": "KONG SZTRONG — workout tracker and training RPG",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
