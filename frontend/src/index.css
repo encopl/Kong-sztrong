@@ -147,7 +147,7 @@
    glyph on a green tile turns dark with it (--on-green, below). In the light theme the fill steps to
    #84cc16, the next shade of the same lime, which still reads on white, and text takes #4a7a0e
    (4.6:1 on the page, 5.2:1 on a card). */
-:root[data-accent="brand"] { --acc:#a3e635; --acc-2:#84cc16; --on-acc:#0c0e12; --knob-ring:rgba(0,0,0,.28); --green:#a3e635; --on-green:#0c0e12 }
+:root[data-accent="brand"] { --acc:#e11d48; --acc-2:#be123c; --on-acc:#ffffff; --knob-ring:rgba(0,0,0,.28); --green:#e11d48; --on-green:#ffffff }
 :root[data-theme="light"][data-accent="brand"] { --acc:#84cc16; --acc-2:#65a30d; --green:#84cc16; --green-ink:#4a7a0e; --win-ink:#4a7a0e }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */
 :root[data-accent="lime"]  { --acc:var(--green);  --acc-2:#248a3d; --on-acc:#000 }
@@ -4901,9 +4901,9 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* The openGym logo (components/BrandLogo.jsx, assets/logo): brand colours whatever the accent, the
    type 700 with tight tracking, the mark 1.07em high with its middle 0.36em over the baseline. */
 .brand-lockup{display:inline-block;font-weight:700;letter-spacing:-.036em;line-height:1.1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
-.brand-lockup-mark{display:inline-block;height:1.07em;width:calc(1.07em * 352 / 174);vertical-align:-.175em;margin-inline-end:.2em;fill:#a3e635}
+.brand-lockup-mark{display:inline-block;height:1.07em;width:calc(1.07em * 352 / 174);vertical-align:-.175em;margin-inline-end:.2em;fill:#e11d48}
 .brand-lockup-open{color:#eef1f6}
-.brand-lockup-gym{color:#a3e635}
+.brand-lockup-gym{color:#e11d48}
 :root[data-theme="light"] .brand-lockup-open{color:#12151b}
 
 /* Add set / Warm-up / Remove: 44px tall, the leading glyph on the card's content edge; wrapped siblings share the same edge */
