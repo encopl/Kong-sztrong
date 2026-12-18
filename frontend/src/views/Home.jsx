@@ -43,6 +43,7 @@ import { MeasurementsCard } from '../components/MeasurementsCard.jsx'
 import { isOn } from '../lib/modules.js'
 import { Arranged, CustomizeLink } from '../components/PageLayout.jsx'
 import KongRankCard from '../components/KongRankCard.jsx'
+import KongEvolution from '../components/KongEvolution.jsx'
 
 // Home = what to do now + a quick glance. Deep charts & history live in Stats.
 export default function Home() {
@@ -262,6 +263,7 @@ export default function Home() {
     </div>
 
     <KongRankCard S={S} />
+    <KongEvolution S={S} />
 
     {/* Christmas (lib/seasonal.js): the advent calendar's card, 1 to 24 December, from the theme's chunk. */}
     <SeasonDeco spot="home-advent" />
