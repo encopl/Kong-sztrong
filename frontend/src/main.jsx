@@ -17,6 +17,34 @@ import { initBuildCaps } from './lib/channel.js'
 import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
 
+// Remove a stray escaped newline that leaked into the public login/start screen in the
+// branded build. It is not a real newline: the visible characters are backslash + n.
+// Sweep existing and newly inserted text nodes, but only when the node is exactly that token.
+function removeEscapedNewlineText() {
+  const clean = root => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    const remove = []
+    while (walker.nextNode()) {
+      if (walker.currentNode.nodeValue.trim() === '\\\\n') remove.push(walker.currentNode)
+    }
+    remove.forEach(node => node.parentNode?.removeChild(node))
+  }
+  clean(document.body)
+  const observer = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'characterData' && record.target.nodeValue.trim() === '\\\\n') {
+        record.target.parentNode?.removeChild(record.target)
+      }
+      record.addedNodes?.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() === '\\\\n') node.parentNode?.removeChild(node)
+        else if (node.nodeType === Node.ELEMENT_NODE) clean(node)
+      })
+    }
+  })
+  observer.observe(document.body, { childList: true, subtree: true, characterData: true })
+}
+removeEscapedNewlineText()
+
 // App.jsx restores per-route scroll itself; the browser's own attempt races it.
 // A script that dies before the app draws would otherwise leave the boot logo lifting forever.
 window.addEventListener('error', hideBoot, { once: true })
