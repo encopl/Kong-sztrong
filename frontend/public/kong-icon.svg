@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+  <title>KONG SZTRONG</title>
+  <rect width="512" height="512" rx="112" fill="#0c0e12"/>
+  <circle cx="256" cy="266" r="205" fill="#e11d48" opacity=".14"/>
+  <!-- Crown -->
+  <path d="M142 122 174 72 224 112 256 58 288 112 338 72 370 122 356 164H156Z" fill="#f5c451" stroke="#0c0e12" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M160 139H352V163H160Z" fill="#d99c27"/>
+  <!-- Gorilla head and ears -->
+  <path d="M120 226 91 188 85 270 126 316M392 226 421 188 427 270 386 316" fill="#292d34" stroke="#f4f4f5" stroke-width="15" stroke-linejoin="round"/>
+  <path d="M137 177Q256 126 375 177L402 269Q397 365 329 410Q256 454 183 410Q115 365 110 269Z" fill="#343942" stroke="#f4f4f5" stroke-width="16"/>
+  <path d="M145 218Q181 180 224 203L256 230 288 203Q331 180 367 218L355 273Q331 294 298 285L256 267 214 285Q181 294 157 273Z" fill="#0c0e12"/>
+  <!-- Sunglasses -->
+  <rect x="139" y="221" width="104" height="63" rx="20" fill="#0c0e12" stroke="#e11d48" stroke-width="13"/>
+  <rect x="269" y="221" width="104" height="63" rx="20" fill="#0c0e12" stroke="#e11d48" stroke-width="13"/>
+  <path d="M243 244Q256 235 269 244M137 239 112 230M375 239 400 230" fill="none" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+  <path d="M173 238 208 267M303 238 338 267" stroke="#fff" stroke-width="8" opacity=".7"/>
+  <!-- Muzzle -->
+  <path d="M166 315Q256 285 346 315L365 355Q331 401 256 402Q181 401 147 355Z" fill="#b9bec7" stroke="#0c0e12" stroke-width="12"/>
+  <path d="M218 328Q256 308 294 328L281 350H231Z" fill="#0c0e12"/>
+  <path d="M206 371Q256 390 306 371" fill="none" stroke="#0c0e12" stroke-width="13" stroke-linecap="round"/>
+  <!-- Headphones / red band -->
+  <path d="M104 236Q85 95 256 93Q427 95 408 236" fill="none" stroke="#e11d48" stroke-width="20" stroke-linecap="round"/>
+  <rect x="87" y="225" width="35" height="78" rx="16" fill="#e11d48"/>
+  <rect x="390" y="225" width="35" height="78" rx="16" fill="#e11d48"/>
+  <path d="M155 424H357" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+</svg>
