@@ -1,19 +1,19 @@
 {
   "name": "KONG SZTRONG",
   "short_name": "KONG SZTRONG",
-  "description": "KONG SZTRONG — workout tracker and training RPG",
+  "description": "KONG SZTRONG workout tracker",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0c0e12",
-  "theme_color": "#0c0e12",
+  "theme_color": "#e11d48",
   "icons": [
     {
-      "src": "kong-icon.svg?v=7",
+      "src": "kong-icon.svg?v=8",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
