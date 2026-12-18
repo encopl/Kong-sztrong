@@ -4971,3 +4971,8 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 
 /* The e1RM range stays on one line (QA 12-13: "(87–" / "92.6)" split at 390). */
 .e1-range { white-space: nowrap; }
+
+/* KONG rank card and XP progression */
+.kong-rank-card{border:1px solid color-mix(in srgb,#e11d48 30%,var(--sep));background:linear-gradient(135deg,var(--surface),color-mix(in srgb,#e11d48 7%,var(--surface)))}
+.kong-rank-medal{width:62px;height:62px;display:grid;place-items:center;flex:none;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rank-color) 20%,#111318),#111318 70%);border:1px solid color-mix(in srgb,var(--rank-color) 60%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--rank-color) 15%,transparent)}
+.kong-xp-track{height:8px;margin:12px 0 6px;background:var(--surface-3);border-radius:999px;overflow:hidden}.kong-xp-track>div{height:100%;border-radius:999px;transition:width 220ms ease}
