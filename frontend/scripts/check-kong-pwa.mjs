@@ -24,5 +24,14 @@ for (const size of [192, 512]) {
   assert.equal(item.type, 'image/png')
   icon(item.src, size)
 }
-for (const rank of KONG_RANKS) assert.ok(asset(rank.image).length)
+const worker = asset("sw.js").toString()
+assert.equal(KONG_RANKS.length, 20)
+const portraits = new Set()
+for (const rank of KONG_RANKS) {
+  const bytes = asset(rank.image)
+  assert.equal(bytes.toString("ascii", 8, 12), "WEBP", rank.name)
+  assert.ok(worker.includes(rank.image), rank.name + " missing from offline cache list")
+  portraits.add(bytes.toString("base64"))
+}
+assert.equal(portraits.size, KONG_RANKS.length)
 console.log('Verified Apple touch icon, manifest icons and', KONG_RANKS.length, 'ranks')

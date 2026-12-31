@@ -1,3 +1,4 @@
+import { KONG_RANKS } from './src/lib/kong-ranks.js'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join, resolve } from 'node:path'
@@ -76,6 +77,8 @@ const swStamp = {
     const html = join(outDir, 'index.html'), sw = join(outDir, 'sw.js')
     if (!existsSync(html) || !existsSync(sw)) return
     lazy = lazy.filter(u => existsSync(join(outDir, u)))
+    // Keep every rank available on the first offline visit to the gallery.
+    lazy.push(...KONG_RANKS.map(rank => rank.image))
     const stamp = createHash('sha256').update(readFileSync(html)).digest('hex').slice(0, 10)
     writeFileSync(sw, stampSw(readFileSync(sw, 'utf8'), { stamp, lazy }))
   }
