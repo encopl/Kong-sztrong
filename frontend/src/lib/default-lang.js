@@ -1,3 +1,4 @@
+import { LOCAL_PWA } from '../lib/kong-local.js'
 // Which language a profile that never picked one should be in (#303).
 //
 // A profile's language is a setting like any other and is synced with it, so "never chose" has
@@ -74,6 +75,7 @@ export function effectiveLang(S, config, navLangs = browserLangs()) {
   if (!S || S.langAuto !== true) return own
   const pick = langPick()
   if (pick) return pick
+  if (LOCAL_PWA) return 'pl'
   let cfg = config
   if (!cfg) {
     const seen = cachedDefaultLang()

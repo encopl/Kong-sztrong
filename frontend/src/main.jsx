@@ -1,3 +1,6 @@
+import { LOCAL_PWA } from './lib/kong-local.js'
+import { effectiveLang } from './lib/default-lang.js'
+import { baseLang, setLang } from './lib/i18n.js'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
@@ -11,6 +14,7 @@ import { registerDailyFormSource } from './lib/daily-form.js'
 import './admin.css'
 import './coach.css'
 import './index.css'
+import './styles/kong-pwa.css'
 import { hideBoot, handOverFromLaunchScreen } from './lib/boot.js'
 import { guardFocusZoom } from './lib/viewport-zoom.js'
 import { initBuildCaps } from './lib/channel.js'
@@ -68,7 +72,13 @@ const render = () => createRoot(document.getElementById('root')).render(
 // a sync button, not even for a frame. The answer is a few milliseconds; a shell that never
 // answers still gets its app after a moment.
 if (MOBILE) Promise.race([initBuildCaps().catch(() => {}), new Promise(r => setTimeout(r, 700))]).then(render)
-else render()
+else if (LOCAL_PWA) {
+  // Load the chosen language before drawing Home, including after an offline restart.
+  const { S } = useStore.getState()
+  const lang = effectiveLang(S, null)
+  const base = baseLang(lang)
+  setLang(lang, S.enParens?.[base] ?? true, S.enOnly?.[base] === true).then(render, render)
+} else render()
 
 // The photos and videos of custom exercises, in every build (the phone and the demo included):
 // uploads of what the server lacks, the local clean-up, and the plan's files kept offline.

@@ -1,6 +1,6 @@
 [build]
   base = "frontend"
-  command = "npm run build"
+  command = "VITE_KONG_LOCAL=1 npm run build"
   publish = "dist"
 
 [[redirects]]

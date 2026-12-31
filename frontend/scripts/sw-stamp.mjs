@@ -23,7 +23,8 @@ export function lazyAssets(bundle) {
     // since Vite does not emit a file for it.
     if (item.type === 'chunk' && typeof item.code === 'string' && !item.code.trim()) continue
     const ids = item.type === 'chunk' ? (item.moduleIds?.length ? item.moduleIds : Object.keys(item.modules || {})) : []
-    if (ids.length && ids.every(id => PACK.test(id) && !KEEP.test(id))) continue
+    // Polish is the default for Kong. Cache its packs even on the first install.
+    if (ids.length && ids.every(id => PACK.test(id) && !KEEP.test(id) && !id.endsWith('/pl.js'))) continue
     out.push('./' + file)
   }
   return out.sort()

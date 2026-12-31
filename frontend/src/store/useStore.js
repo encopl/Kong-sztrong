@@ -1,3 +1,4 @@
+import { LOCAL_PWA } from '../lib/kong-local.js'
 import { create } from 'zustand'
 import { unlink as unlinkNutrition } from '../lib/sister-nutrition.js'
 import { api, setRemoteAuth } from '../lib/api.js'
@@ -332,6 +333,7 @@ export function draftOf(prev) {
 // pre-paint direction. The choice is persisted like any other setting once the user
 // picks a language.
 const detectedLang = () => {
+  if (LOCAL_PWA) return 'pl'
   try {
     const base = (navigator.language || '').toLowerCase().split('-')[0]
     if (RTL_LANGS.has(base)) return base
@@ -2319,6 +2321,12 @@ export const useStore = create((set, get) => {
           localStorage.setItem(DEMO_SEEDED, '1')
           await get().resetDemo()
         }
+        get().setGuest(true)
+        finishBoot()
+        return
+      }
+      // Only a new or unowned local copy may enter automatically. Never adopt account data.
+      if (LOCAL_PWA && !get().user && !readOwner() && !logoutOwed()) {
         get().setGuest(true)
         finishBoot()
         return
