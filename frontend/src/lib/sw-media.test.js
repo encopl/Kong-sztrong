@@ -79,7 +79,9 @@ describe('sw.js exercise media', () => {
   })
 
   it('survives an update: activate sweeps old builds, never the media, and adopts what an old build had cached', async () => {
+    // GitHub Pages shares the origin with other projects.
     const w = worker()
+    await w.caches.open('another-project')
     await w.get('/img/0002.jpg')
     const old = await w.caches.open('opengym-rt-oldbuild')
     await old.put(ORIGIN + '/gif/0003.gif', new Response('old gif', { headers: { 'content-type': 'image/gif' } }))
@@ -88,7 +90,7 @@ describe('sw.js exercise media', () => {
     await shell.put('index.html', new Response('<html></html>'))
 
     await w.activate()
-    expect(await w.caches.keys()).toEqual(expect.arrayContaining([BUILD, MEDIA]))
+    expect(await w.caches.keys()).toEqual(expect.arrayContaining([BUILD, MEDIA, 'another-project']))
     expect(await w.caches.keys()).not.toContain('opengym-rt-oldbuild')
     expect(w.media().urls()).toEqual([ORIGIN + '/img/0002.jpg', ORIGIN + '/gif/0003.gif'])
 
