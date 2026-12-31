@@ -4898,8 +4898,12 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 .gl-strip-empty{margin:0;color:var(--label-2);font-size:var(--fs-footnote)}
 
 /* KONG SZTRONG wordmark */
-.brand-lockup{display:inline-flex;align-items:center;gap:.12em;font-weight:900;letter-spacing:-.045em;line-height:1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
-.brand-lockup-mark{display:inline-block;flex:none;margin-inline-end:.08em}
+.brand-lockup{display:inline-flex;flex-direction:column;max-width:100%;align-items:center;gap:.12em;font-weight:900;letter-spacing:-.045em;line-height:1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+.brand-lockup-mark{margin-bottom:.25em;box-shadow:0 4px 22px #ef480c33}
+.brand-lockup>span{font-size:min(1em,8vw)}
+.kong-banner{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:14px;border-radius:14px;background:linear-gradient(110deg,#100e12 35%,#5f170e 82%,#ab3611);color:#fff;font-size:clamp(16px,5vw,24px);letter-spacing:-.04em;font-weight:900}
+.kong-banner img{border-radius:24%}
+.kong-banner b{color:#ffd17a;font-weight:inherit}
 .brand-lockup-kong{color:#eef1f6}
 .brand-lockup-sztrong{color:#e11d48}
 :root[data-theme="light"] .brand-lockup-kong{color:#12151b}

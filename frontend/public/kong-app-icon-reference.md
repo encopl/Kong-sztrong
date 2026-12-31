@@ -4,4 +4,4 @@ The approved app icon artwork is the user-provided crowned gorilla image: black 
 
 Source image provided in ChatGPT conversation (JPEG, 408 × 417 px). Use this image as the visual master for the app icon and rank artwork. Do not substitute the simplified temporary SVG gorilla as the official mascot.
 
-This note records the art direction only. The original raster image still needs to be added to the repository as an app icon asset and exported to platform-specific sizes.
+The source is kong-original.jpeg. The PWA uses kong-180.png for Apple touch and kong-192.png and kong-512.png in the manifest. The largest export is upscaled from the supplied image.

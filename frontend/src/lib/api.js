@@ -171,7 +171,8 @@ export function beacon(path, body) {
   if (MOBILE) return false
   try {
     if (typeof navigator === 'undefined' || typeof navigator.sendBeacon !== 'function') return false
-    if (configuredApiBase) return false // cross-origin session cookies are not reliably sent by sendBeacon\n    return !!navigator.sendBeacon(appBase().replace(/\/$/, '') + path, new Blob([JSON.stringify(body)], { type: 'application/json' }))
+    if (configuredApiBase) return false // cross-origin session cookies are not reliably sent by sendBeacon
+    return !!navigator.sendBeacon(appBase().replace(/\/$/, '') + path, new Blob([JSON.stringify(body)], { type: 'application/json' }))
   } catch { return false }
 }
 
