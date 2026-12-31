@@ -1,7 +1,0 @@
-/* The host adds this fixed frame after the HTML is built. Keep controls above its
-   64px footprint on phones. No extra space on installs without the badge. */
-@media (max-width: 1024px), (pointer: coarse) {
-  :root:has(iframe#nl-badge-frame) {
-    --sab: max(64px, env(safe-area-inset-bottom, 0px), var(--native-sab, 0px));
-  }
-}

@@ -1,9 +1,0 @@
-[build]
-  base = "frontend"
-  command = "VITE_KONG_LOCAL=1 npm run build"
-  publish = "dist"
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
