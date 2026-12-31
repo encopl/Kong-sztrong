@@ -1,8 +1,9 @@
 {
   "name": "KONG SZTRONG",
-  "source": "6137bf5d63df68115ba403aebf1822f5af8a95fb",
+  "source": "5a94c9b1ba98744ef2fdcbc470de8f8589f6d94f",
   "clips": 6554,
   "stills": 6554,
   "language": "pl",
-  "storage": "local"
+  "storage": "local",
+  "rankPortraits": 20
 }
